@@ -15,7 +15,7 @@
         <span class="brand-mark" aria-hidden="true">T</span>
         <span>TutorCast</span>
       </a>
-      <span class="dataset-note">2014J test set · 257 shared windows</span>
+      <span class="dataset-note">2014J test set · 264 windows</span>
     </nav>
 
     <div class="page-intro">
@@ -62,6 +62,7 @@
           <div class="legend" id="chart-legend" aria-label="Chart legend"></div>
         </div>
         <div id="chart" class="chart" role="img" aria-label="Actual and predicted daily TMA submissions"></div>
+        <p class="chart-note" id="naive-note" hidden>Naive first-week exception: repeats day 0’s actual count for days 0–6. Its metrics include the known first day.</p>
         <div class="chart-footer">
           <p class="chart-note" id="deadline-note"></p>
           <p class="chart-note">Actual total: <strong id="actual-total">—</strong></p>
@@ -100,9 +101,9 @@
 
     <details class="method-section" id="method">
       <summary>About this experiment</summary>
-      <p>Training: nine completed 2013 courses. Testing: seven 2014J courses across 257 shared seven-day windows. Days 0–6 of every course are excluded for all methods because Naive needs a previous observation. All metrics use the same windows.</p>
-      <p>Naive (last day) repeats the actual count at the forecast origin for all seven future days, without updating inside the window. Only Naive uses this observed count. The six model families and Deadline baseline use calendar information and starting enrollment, with no test-course submission history.</p>
-      <p>Gradient Boosting was selected using 2013-only validation. Model fitting and selection remain unchanged. Future actuals are used only for evaluation. This page displays saved predictions; it does not run models live.</p>
+      <p>Training: nine completed 2013 courses. Testing: seven 2014J courses across all 264 original seven-day windows. Main-model predictions and evaluation windows are unchanged.</p>
+      <p>Naive (last day) normally repeats the origin day's actual count for all seven future days. First-week exception: it repeats day 0's actual count across days 0–6, including that known day in its metrics. No later actuals update the window. The six model families and Deadline baseline use no test-course submission history.</p>
+      <p>Gradient Boosting was selected using 2013-only validation. Model fitting and selection remain unchanged. This page displays saved predictions; it does not run models live.</p>
     </details>
   </main>
 

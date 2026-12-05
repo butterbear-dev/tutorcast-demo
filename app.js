@@ -360,7 +360,10 @@ function renderTable() {
 function render() {
   const windowData = selectedWindow();
   elements.chartTitle.textContent = `${state.course}: daily submissions`;
-  elements.chartSubtitle.textContent = `Forecast issued after course day ${windowData.origin}; covers days ${windowData.days[0]}–${windowData.days.at(-1)}.`;
+  elements.chartSubtitle.textContent = windowData.origin === -1
+    ? "First week · course days 0–6."
+    : `Forecast issued after course day ${windowData.origin}; covers days ${windowData.days[0]}–${windowData.days.at(-1)}.`;
+  document.querySelector("#naive-note").hidden = !(windowData.naiveFirstDayException && state.models.includes("Naive"));
   elements.previous.disabled = state.windowIndex === 0;
   elements.next.disabled = state.windowIndex === courseData().windows.length - 1;
   elements.window.value = String(state.windowIndex);
