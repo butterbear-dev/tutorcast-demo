@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore TutorCast seven-day forecasts for daily tutor-marked assessment submissions.">
+  <title>TutorCast Forecast Explorer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header" id="top">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="TutorCast home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>TutorCast</span>
+      </a>
+      <span class="dataset-note">2014J test set · 264 windows</span>
+    </nav>
+
+    <div class="page-intro">
+      <h1 id="explorer-title">Forecast explorer</h1>
+      <p>Compare seven-day TMA submission forecasts with actual results.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="explorer-section" aria-labelledby="explorer-title">
+      <div class="control-panel" aria-label="Forecast controls">
+        <label>
+          <span>Course</span>
+          <select id="course-select"></select>
+        </label>
+        <label>
+          <span>Seven-day window</span>
+          <select id="window-select"></select>
+        </label>
+        <div class="window-buttons" aria-label="Move between forecast windows">
+          <button id="previous-window" type="button">Previous</button>
+          <button id="next-window" type="button">Next</button>
+        </div>
+        <button class="secondary-button" id="copy-link" type="button">Copy this view</button>
+      </div>
+
+      <div class="forecast-layout">
+        <aside class="model-sidebar">
+          <details class="model-picker" open>
+            <summary>Models</summary>
+          <fieldset>
+            <legend class="sr-only">Models to compare</legend>
+            <div id="model-checkboxes"></div>
+          </fieldset>
+          </details>
+        </aside>
+        <div class="forecast-results">
+      <article class="chart-card">
+        <div class="chart-heading">
+          <div>
+            <h3 id="chart-title">Forecast window</h3>
+            <p id="chart-subtitle">Loading forecast data…</p>
+          </div>
+          <div class="legend" id="chart-legend" aria-label="Chart legend"></div>
+        </div>
+        <div id="chart" class="chart" role="img" aria-label="Actual and predicted daily TMA submissions"></div>
+        <div class="chart-footer">
+          <p class="chart-note" id="deadline-note"></p>
+          <p class="chart-note">Actual total: <strong id="actual-total">—</strong></p>
+        </div>
+      </article>
+
+        <article class="table-card">
+          <div class="card-heading">
+            <h3>Window metrics</h3>
+            <span class="muted">Submission counts · lower error is better</span>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Selected models' errors for the current seven-day window">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Forecast total</th>
+                  <th scope="col">Daily MAE</th>
+                  <th scope="col">Daily RMSE</th>
+                  <th scope="col">WAPE</th>
+                  <th scope="col">Total absolute error</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-table"></tbody>
+            </table>
+          </div>
+          <p id="empty-selection" class="metrics-note" hidden>Select a model to compare its forecast with actual submissions.</p>
+          <details class="metric-definitions">
+            <summary>About these metrics</summary>
+            <p>All metrics use the selected seven-day window and actual submission counts, not counts per 1,000 students. MAE: mean absolute daily error. RMSE: root mean squared daily error. WAPE: sum of absolute daily errors ÷ actual total × 100%; shown as — when the actual total is zero. Total absolute error: |forecast total − actual total|.</p>
+          </details>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <details class="method-section" id="method">
+      <summary>About this experiment</summary>
+      <p>Training: nine completed 2013 courses. Testing: seven 2014J courses across 264 seven-day windows. One shared model per family is applied to all test courses. Inputs include assessment deadlines, weights, course timing and starting enrollment.</p>
+      <p>Gradient Boosting was selected using 2013-only validation. Actual test submissions are used only for evaluation. This page displays saved predictions; it does not run models live.</p>
+    </details>
+  </main>
+
+  <footer>
+    <p>TutorCast · OULAD · Historical forecast evaluation</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
