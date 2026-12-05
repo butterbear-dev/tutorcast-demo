@@ -8,10 +8,7 @@ const MODEL_STYLES = {
   ARIMA: ["#c34768", "9 4"],
   SARIMA: ["#687c19", "3 4"],
   ETS: ["#008497", "10 3 2 3"],
-  HistoricalMean: ["#8e6246", "6 3"],
-  StartLevelPrior: ["#665ed4", "2 4"],
-  FirstWeekCyclePrior: ["#b23b93", "10 3 2 3"],
-  Zero: ["#6a7583", "3 5"],
+  Naive: ["#6a7583", "3 5"],
 };
 
 const elements = {
@@ -122,7 +119,7 @@ function populateControls() {
     ? params.get("models").split(",")
     : params.has("model")
       ? [params.get("model")]
-      : [state.data.recommendedModel, "DeadlineProfile"];
+      : [state.data.recommendedModel, "DeadlineProfile", "Naive"];
 
   state.course = courses.includes(requestedCourse)
     ? requestedCourse
