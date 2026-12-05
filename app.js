@@ -1,4 +1,4 @@
-const DATA_URL = "forecast-data.json";
+const DATA_URL = "forecast-data.json?v=20261205-firstday";
 const SVG_NS = "http://www.w3.org/2000/svg";
 const MODEL_STYLES = {
   GBR: ["#2367a5", null],
